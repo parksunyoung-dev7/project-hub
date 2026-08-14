@@ -397,14 +397,15 @@
       <div class="slider-track" id="sliderTrack">
         <!-- set A -->
         <div class="project-card"
-          data-tag="예시 프로젝트"
-          data-title="서비스 리뉴얼 프로젝트"
-          data-summary="기존 서비스의 사용성 문제를 개선한 리뉴얼 프로젝트입니다. (예시 내용)"
-          data-detail="사용자 인터뷰와 데이터 분석을 바탕으로 핵심 기능을 재설계했습니다. (예시 내용 — 실제 프로젝트로 교체해주세요.)"
-          data-stack="담당: 기획 · 협업: 디자인/개발">
-          <span class="tag">예시 프로젝트</span>
-          <h3>서비스 리뉴얼 프로젝트</h3>
-          <p class="summary">기존 서비스의 사용성 문제를 개선한 리뉴얼 프로젝트입니다. (예시 내용)</p>
+          data-tag="개인 프로젝트"
+          data-title="찐맛 (Jjinmat)"
+          data-summary="협찬 여부까지 투명하게 보여주는 신뢰 기반 맛집 리뷰 서비스 랜딩페이지"
+          data-detail="영수증 리뷰조차 믿기 어려운 문제를 해결하기 위해 기획한 맛집 리뷰 서비스입니다. PRD 작성부터 무드·컬러·타이포 디자인 시스템 정의, 랜딩페이지 제작까지 전 과정을 담당했습니다."
+          data-stack="담당: 기획 · PRD/디자인 시스템 · 랜딩페이지 제작"
+          data-url="https://jjinmat-o1qypb9y2-dev-6540.vercel.app/">
+          <span class="tag">개인 프로젝트 · 🔗 Live</span>
+          <h3>찐맛 (Jjinmat)</h3>
+          <p class="summary">협찬 여부까지 투명하게 보여주는 신뢰 기반 맛집 리뷰 서비스 랜딩페이지</p>
         </div>
         <div class="project-card"
           data-tag="예시 프로젝트"
@@ -428,14 +429,15 @@
         </div>
         <!-- set B (duplicate for seamless loop) -->
         <div class="project-card"
-          data-tag="예시 프로젝트"
-          data-title="서비스 리뉴얼 프로젝트"
-          data-summary="기존 서비스의 사용성 문제를 개선한 리뉴얼 프로젝트입니다. (예시 내용)"
-          data-detail="사용자 인터뷰와 데이터 분석을 바탕으로 핵심 기능을 재설계했습니다. (예시 내용 — 실제 프로젝트로 교체해주세요.)"
-          data-stack="담당: 기획 · 협업: 디자인/개발">
-          <span class="tag">예시 프로젝트</span>
-          <h3>서비스 리뉴얼 프로젝트</h3>
-          <p class="summary">기존 서비스의 사용성 문제를 개선한 리뉴얼 프로젝트입니다. (예시 내용)</p>
+          data-tag="개인 프로젝트"
+          data-title="찐맛 (Jjinmat)"
+          data-summary="협찬 여부까지 투명하게 보여주는 신뢰 기반 맛집 리뷰 서비스 랜딩페이지"
+          data-detail="영수증 리뷰조차 믿기 어려운 문제를 해결하기 위해 기획한 맛집 리뷰 서비스입니다. PRD 작성부터 무드·컬러·타이포 디자인 시스템 정의, 랜딩페이지 제작까지 전 과정을 담당했습니다."
+          data-stack="담당: 기획 · PRD/디자인 시스템 · 랜딩페이지 제작"
+          data-url="https://jjinmat-o1qypb9y2-dev-6540.vercel.app/">
+          <span class="tag">개인 프로젝트 · 🔗 Live</span>
+          <h3>찐맛 (Jjinmat)</h3>
+          <p class="summary">협찬 여부까지 투명하게 보여주는 신뢰 기반 맛집 리뷰 서비스 랜딩페이지</p>
         </div>
         <div class="project-card"
           data-tag="예시 프로젝트"
@@ -543,7 +545,13 @@
     }
 
     document.querySelectorAll('.project-card').forEach((card) => {
-      card.addEventListener('click', () => openProjectModal(card));
+      card.addEventListener('click', () => {
+        if (card.dataset.url) {
+          window.open(card.dataset.url, '_blank', 'noopener');
+        } else {
+          openProjectModal(card);
+        }
+      });
     });
 
     modalClose.addEventListener('click', closeProjectModal);
