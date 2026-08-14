@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | 박선영</title>
+<link rel="stylesheet" as="style" crossorigin
+  href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root {
+    --bg: #F7F3EC;
+    --bg-sub: #EFE9DD;
+    --text: #2B2B26;
+    --text-sub: #6E6A5F;
+    --accent: #4A6B4E;
+    --accent-hover: #3A5540;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  nav {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 32px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--bg-sub);
+    z-index: 10;
+  }
+
+  nav .logo {
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+  }
+
+  nav a {
+    color: var(--text-sub);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  nav a:hover,
+  nav a.active { color: var(--text); }
+
+  section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 96px 32px;
+  }
+
+  .section-title {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    letter-spacing: -0.02em;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Profile header ---------- */
+  .about-inner {
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+  }
+
+  .avatar {
+    flex-shrink: 0;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: var(--bg-sub);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+
+  .about-text p {
+    font-size: 16px;
+    color: var(--text-sub);
+    margin-bottom: 16px;
+  }
+
+  .about-text p:last-child { margin-bottom: 0; }
+
+  /* ---------- Info grid ---------- */
+  .info-grid {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .info-card {
+    background: var(--bg-sub);
+    border-radius: 16px;
+    padding: 28px;
+  }
+
+  .info-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .info-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .info-card li {
+    font-size: 14px;
+    color: var(--text-sub);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .info-card li span.value {
+    color: var(--text);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills {
+    margin-top: 64px;
+  }
+
+  .skills h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .skill-tag {
+    padding: 8px 18px;
+    background: var(--bg-sub);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ---------- Timeline ---------- */
+  .timeline {
+    margin-top: 64px;
+  }
+
+  .timeline h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 24px;
+    padding: 20px 0;
+    border-top: 1px solid var(--bg-sub);
+  }
+
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-item .period {
+    flex-shrink: 0;
+    width: 120px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .timeline-item .content h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .timeline-item .content p {
+    font-size: 14px;
+    color: var(--text-sub);
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 64px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .back-link:hover { color: var(--accent-hover); }
+
+  footer {
+    text-align: center;
+    padding: 32px;
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 768px) {
+    nav ul { gap: 16px; }
+    nav a { font-size: 13px; }
+    section { padding: 64px 20px; }
+    .section-title { font-size: 28px; }
+    .about-inner { flex-direction: column; align-items: center; text-align: center; }
+    .info-grid { grid-template-columns: 1fr; }
+    .timeline-item { flex-direction: column; gap: 6px; }
+    .timeline-item .period { width: auto; }
+  }
+</style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="index.html">박선영</a>
+    <ul>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="about">
+    <span class="eyebrow">ABOUT</span>
+    <h2 class="section-title">자기소개</h2>
+    <div class="about-inner">
+      <div class="avatar">박선영</div>
+      <div class="about-text">
+        <p>
+          안녕하세요, 기획자 / PM 박선영입니다. 사용자의 문제를 발견하고
+          이를 명확한 서비스 방향으로 풀어내는 것을 좋아합니다. (예시 텍스트 —
+          실제 소개 문구로 나중에 수정해주세요.)
+        </p>
+        <p>
+          데이터 기반 의사결정과 협업을 중요하게 생각하며, 아이디어를
+          실제 결과물로 만들어내는 과정에 강점이 있습니다. (예시 텍스트입니다.)
+        </p>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>BASIC INFO</h3>
+        <ul>
+          <li>이름 <span class="value">박선영</span></li>
+          <li>직무 <span class="value">기획자 / PM</span></li>
+          <li>이메일 <span class="value">example@email.com</span></li>
+          <li>위치 <span class="value">서울, 대한민국</span></li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>강점</h3>
+        <ul>
+          <li>문제 정의 <span class="value">★★★★★</span></li>
+          <li>데이터 분석 <span class="value">★★★★☆</span></li>
+          <li>협업/커뮤니케이션 <span class="value">★★★★★</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="skills">
+      <h3>SKILLS</h3>
+      <div class="skill-tags">
+        <span class="skill-tag">서비스 기획</span>
+        <span class="skill-tag">사용자 리서치</span>
+        <span class="skill-tag">데이터 분석</span>
+        <span class="skill-tag">프로젝트 관리</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Notion</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <h3>EXPERIENCE</h3>
+      <div class="timeline-item">
+        <div class="period">2023 — 현재</div>
+        <div class="content">
+          <h4>회사명 / 기획자 · PM (예시)</h4>
+          <p>서비스 기획 및 프로젝트 매니징 담당. (예시 내용 — 실제 경력으로 수정해주세요.)</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="period">2021 — 2023</div>
+        <div class="content">
+          <h4>회사명 / 주니어 기획자 (예시)</h4>
+          <p>신규 서비스 기획 및 운영 지원. (예시 내용입니다.)</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="period">2017 — 2021</div>
+        <div class="content">
+          <h4>학교명 / 전공명 (예시)</h4>
+          <p>졸업. (예시 내용입니다.)</p>
+        </div>
+      </div>
+    </div>
+
+    <a class="back-link" href="index.html">← 홈으로 돌아가기</a>
+  </section>
+
+  <footer>© 2026 박선영. All rights reserved.</footer>
+
+</body>
+</html>
